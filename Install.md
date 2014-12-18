@@ -1,6 +1,6 @@
-## Installation
+# Install Minerva
 
-### Requirements and Dependencies
+## Requirements and Dependencies
 
 Minerva depends on several packages. If they are not in the system search path, please set variable `EXTERN_INCLUDE_PATH` and `EXTERN_LIB_PATH` in `configure.in` accordingly.
 
@@ -17,7 +17,7 @@ In addition, Minerva also depends on the following packages. The script `resolve
 * gflags
 * Google Test
 
-### How to build
+## How to build
 
 1. Set `CXX_COMPILER`, and `C_COMPILER` in `configure.in`. `g++-4.8` is strongly recommended.
 1. Set `EXTERN_INCLUDE_PATH`, and `EXTERN_LIB_PATH` in `configure.in` to reflect any dependency not in the system search path. If there are more than one, use a comma-separated list.

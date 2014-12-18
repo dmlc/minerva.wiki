@@ -2,6 +2,10 @@
 
 ## Requirements and Dependencies
 
+**OS**
+Minerva is built and tested on Linux, although it should also work for *nix systems, as long as you have the correct libraries installed.
+
+**Libraries**
 Minerva depends on several packages. If they are not in the system search path, please set variable `EXTERN_INCLUDE_PATH` and `EXTERN_LIB_PATH` in `configure.in` accordingly.
 
 * CUDA 6.5
@@ -17,7 +21,7 @@ In addition, Minerva also depends on the following packages. The script `resolve
 * gflags
 * Google Test
 
-## How to build
+## Building Minerva
 
 1. Set `CXX_COMPILER`, and `C_COMPILER` in `configure.in`. `g++-4.8` is strongly recommended.
 1. Set `EXTERN_INCLUDE_PATH`, and `EXTERN_LIB_PATH` in `configure.in` to reflect any dependency not in the system search path. If there are more than one, use a comma-separated list.

@@ -6,10 +6,10 @@ Minerva is a fast and flexible tool for deep learning. It provides [[NDarray|NDA
 
 **[[Introduction|Introduction]]**
 
-**[[Install Minerva|Install]]**
+**[[Install Minerva|Install-Minerva]]**
 
 **[[Use Minerva|Use-Minerva]]**
 
-**[[Contribute to Minerva|Contribute]]**
+**[[Contribute to Minerva|Contribute-to-Minerva]]**
 
 

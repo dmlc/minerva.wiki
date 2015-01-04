@@ -24,7 +24,7 @@ In addition, Minerva also depends on the following packages. The script `resolve
 ## Building Minerva
 
 1. Set `CXX_COMPILER`, and `C_COMPILER` in `configure.in`. `g++-4.8` is strongly recommended.
-1. Ste `CUDA_ROOT` to the root directory of CUDA SDK.
+1. Set `CUDA_ROOT` to the root directory of CUDA SDK.
 1. Set `EXTERN_INCLUDE_PATH`, and `EXTERN_LIB_PATH` in `configure.in` to reflect any dependency not in the system search path. If there are more than one, use a comma-separated list.
 1. Run `./configure`.
 1. Change directory into `release` (or `debug` for more verbose logging) and run `make`.

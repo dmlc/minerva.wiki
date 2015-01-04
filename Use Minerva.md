@@ -12,7 +12,7 @@ The source code for C++ applicaionts are located in `minerva/apps` and the compi
 
 The MNIST training data can be downloaded in: http://pan.baidu.com/s/1ntsQs0x
 
-## Writing you own app
+## Writing your own app
 
 Minerva allows you to write you own code for machine learning, using a matrix interface just like Matlab or NumPy. You can use C++ or Python, whichever you prefer. The C++ and Python interface are quite similar. With Python, you can load data with NumPy and use it in Minerva, or you can convert Minerva NArrays into NumPy array and plot/print it with the tools provided in NumPy.
 

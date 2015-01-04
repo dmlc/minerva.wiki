@@ -24,10 +24,11 @@ In addition, Minerva also depends on the following packages. The script `resolve
 ## Building Minerva
 
 1. Set `CXX_COMPILER`, and `C_COMPILER` in `configure.in`. `g++-4.8` is strongly recommended.
+1. Ste `CUDA_ROOT` to the root directory of CUDA SDK.
 1. Set `EXTERN_INCLUDE_PATH`, and `EXTERN_LIB_PATH` in `configure.in` to reflect any dependency not in the system search path. If there are more than one, use a comma-separated list.
 1. Run `./configure`.
 1. Change directory into `release` (or `debug` for more verbose logging) and run `make`.
 
-After these steps, Minerva should be successfully built and linked on your system. But to run the Python interpreter with Owl enabled, you have to `source ${MINERVA_ROOT}/owl_environ.sh`. This will set `PYTHONPATH` environment variable for importing modules in Python. You could also add this script to `~/.profile` or `~/.bashrc` to automate this process.
+After these steps, Minerva should be successfully built and linked on your system. But to run the Python interpreter with Owl (Minerva's python binding) enabled, you have to `./setup.py install --user`. This will install Owl package into your local folder. You could then test it by `python -c 'import owl'`.
 
 Minerva is not unusual in this approach; `ssh-agent`, `pip`, `opam` and many others also work similarly. This allows a local version of the Minerva system and its dependencies, while still giving the ability to run from anywhere.

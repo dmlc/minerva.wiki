@@ -14,7 +14,7 @@ Minerva depends on several packages. If they are not in the system search path, 
 
 Following packages are needed for use with Owl.
 
-* Python header files
+* Python library
 * LMDB and its Python binding
 * NumPy
 * SciPy

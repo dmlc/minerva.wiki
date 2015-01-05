@@ -2,16 +2,22 @@
 
 ## Requirements and Dependencies
 
-**OS**
+### OS
+
 Minerva is built and tested on Linux, although it should also work for *nix systems, as long as you have the correct libraries installed.
 
-**Libraries**
+### Libraries
 Minerva depends on several packages. If they are not in the system search path, please set variable `EXTERN_INCLUDE_PATH` and `EXTERN_LIB_PATH` in `configure.in` accordingly.
 
 * CUDA 6.5
 * cuDNN
-* LMDB
+
+Following packages are needed for use with Owl.
+
+* Python header files
+* LMDB and its Python binding
 * NumPy
+* SciPy
 
 In addition, Minerva also depends on the following packages. The script `resolve_deps` automatically resolves them. Running this script will download and install them in the `deps` directory relative to the root of the repository. If you do so, please consult `configure.in.example` for a sample configuration of the paths.
 

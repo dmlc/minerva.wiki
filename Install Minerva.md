@@ -32,7 +32,7 @@ Please consult `configure.in.example` for a sample configuration of the paths.
 ## Building Minerva
 
 1. Set `CXX_COMPILER`, and `C_COMPILER` in `configure.in`. `g++-4.8` is strongly recommended.
-1. Set `CUDA_ROOT` to the root directory of CUDA SDK.
+1. Set `CUDA_ROOT` to the root directory of CUDA SDK, if you have installed it to some non-default location.
 1. Set `EXTERN_INCLUDE_PATH`, and `EXTERN_LIB_PATH` in `configure.in` to reflect any dependency not in the system search path. If there are more than one, use a **comma-separated** list.
 1. Run `./configure --prefix=/path/to/install`.
 1. Change directory into `release` (or `debug` for more verbose logging) and run `make`.

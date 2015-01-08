@@ -4,13 +4,13 @@
 
 ### OS
 
-Minerva is built and tested on Linux, although it should also work for *nix systems, as long as you have the correct libraries installed.
+Minerva is built and tested on Ubuntu 14.04.1 LTS, although it should also work for any *nix system, as long as you have the correct libraries installed.
 
 ### Libraries
 Minerva depends on several packages. If they are not in the system search path, please set variable `EXTERN_INCLUDE_PATH` and `EXTERN_LIB_PATH` in `configure.in` accordingly.
 
 * CUDA 6.5
-* cuDNN
+* cuDNN R1 (R2 support is under way)
 
 Following packages are needed for use with Owl.
 
@@ -19,7 +19,7 @@ Following packages are needed for use with Owl.
 * NumPy
 * SciPy
 
-In addition, Minerva also depends on the following packages：
+In addition, Minerva also depends on the following packages. Since system package managers usually have poor support for them, the script `resolve_deps.sh` can be used to help resolve. Running this script will download and install them in the `deps` directory relative to the root of the repository.
 
 * Boost
 * Boost.NumPy
@@ -27,7 +27,7 @@ In addition, Minerva also depends on the following packages：
 * gflags
 * Google Test
 
-The script `resolve_deps.sh` can be used to resolve these dependencies. Running this script will download and install them in the `deps` directory relative to the root of the repository. If you do so, please consult `configure.in.example` for a sample configuration of the paths.
+Please consult `configure.in.example` for a sample configuration of the paths.
 
 ## Building Minerva
 

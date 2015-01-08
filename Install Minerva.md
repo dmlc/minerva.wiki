@@ -35,8 +35,10 @@ Please consult `configure.in.example` for a sample configuration of the paths.
 1. Set `CUDA_ROOT` to the root directory of CUDA SDK.
 1. Set `EXTERN_INCLUDE_PATH`, and `EXTERN_LIB_PATH` in `configure.in` to reflect any dependency not in the system search path. If there are more than one, use a **comma-separated** list.
 1. Run `./configure --prefix=/path/to/install`.
-1. Change directory into `release` (or `debug` for more verbose logging) and run `make` and `make install`.
+1. Change directory into `release` (or `debug` for more verbose logging) and run `make`.
 
-After these steps, Minerva should be successfully built and linked on your system. But to run the Python interpreter with Owl (Minerva's python binding) enabled, you have to `./setup.py install --user`. This will install Owl package into your local folder. You could then test it by `python -c 'import owl'`. *(Please make sure that `libminerva.so` and all dependent libraries could be found during runtime such as `LD_LIBRARY_PATH`.)*
+After these steps, Minerva should be successfully built and linked on your system. But to run the Python interpreter with Owl (Minerva's python binding) enabled, you have to `source owl_environ.sh` at the root of the repository. This will set the environment variables for Python to find Owl. You can then run `run_owl_shell.sh` to start an interactive shell, or run Python scripts directly.
+
+For advanced users, if you want to install Minerva into another location, run `make install` in `release`. And then run `./setup.py install --user`. This will install Owl package into your local folder. You could then test it by `python -c 'import owl'`. *(Please make sure that `libminerva.so` and all dependent libraries could be found during runtime such as `LD_LIBRARY_PATH`.)*
 
 Minerva is not unusual in this approach; `ssh-agent`, `pip`, `opam` and many others also work similarly. This allows a local version of the Minerva system and its dependencies, while still giving the ability to run from anywhere.

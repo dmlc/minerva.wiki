@@ -26,6 +26,7 @@ In addition, Minerva also depends on the following packages. Since system packag
 * glog
 * gflags
 * Google Test
+* Protocol Buffers and its Python binding
 
 Please consult `configure.in.example` for a sample configuration of the paths.
 

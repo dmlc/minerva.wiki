@@ -8,7 +8,7 @@ We have implemented several applications in Minerva including ImageNet training 
 
 The Python applications are located in `minerva/owl/apps`. After you have built Minerva, you can run the applications with `python {app}.py`.
 
-The source code for C++ applicaionts are located in `minerva/apps` and the compiled executables are located in `minerva/release/apps`. You can run the executables directly.
+The source code for C++ applications are located in `minerva/apps` and the compiled executables are located in `minerva/release/apps`. You can run the executables directly.
 
 The MNIST training data can be downloaded in: http://pan.baidu.com/s/1ntsQs0x
 

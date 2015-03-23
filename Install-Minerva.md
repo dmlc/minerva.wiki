@@ -43,6 +43,7 @@ After these steps, Minerva should be successfully built and linked on your syste
 If you want to install Minerva into another location, run `make install` in `release`. And then run `./setup.py install --user`. This will install Owl package into your local folder. You could then test it by `python -c 'import owl'`. *Please make sure that `libminerva.so` and all dependent libraries could be found during runtime such as `LD_LIBRARY_PATH`.*
 
 You could also specify options during configuration:
+
 1. Build debug version: add `--build-debug`
 1. Build mnist examples in c++: add `--build-apps`
 1. Build unit tests: add `--build-tests` (GoogleTest is required).

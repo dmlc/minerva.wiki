@@ -28,9 +28,9 @@ By this observation, Minerva tries to extract these data dependencies automatica
 
 The idea is to *peek into the future*. For the above example, if when `s2 = self.w2.trans() * s3` is executed, we could know in advance that there will be two independent operations in the following, then they could be executed in the same time. Such fortune-telling technology is called *lazy evaluation*.
 
-Basically, when executing code like `s2 = self.w2.trans() * s3`, Minerva *does not* evaluate the concrete value, but instead records the operator in a *dataflow graph*.
+Basically, when executing code like `s2 = self.w2.trans() * s3`, Minerva *does not* evaluate the concrete value, but instead records the operator in a *dataflow graph* like follows.
 
-[dataflow graph]
+![](https://github.com/minerva-developers/minerva/blob/master/doc/images/dag_example.png)
 
 Minerva's underlying engine is a dataflow engine that executes such dataflow graph using multiple threads on multiple GPUs. User thread (python thread when using `owl` or main thread when using c++) is in fact generating the dataflow graph for Minerva's dag engine. However, such laziness could not last forever. When the concrete value needs to be extracted from the `NArray` data structure for printing, checkpoiting, debugging and so on, the user thread should wait until the dag engine to finish computing. Minerva provides an `wait` member function of an `NArray` for this. When `some_array.wait()` is called, the user thread will *block* until `some_array` is concretely evaluated. A similar `get`/`to_numpy` (c++/python) function is provided except that it returns the content to the user.
 
@@ -42,20 +42,21 @@ A complete work-flow is shown in the following figure.
 1. Independent operators could be executed in parallel.
 1. Overlapping I/O and computation:
     Since the real computation is performed by the underlying system which uses threads other than main/user thread, the user thread could be used to do I/O in the same time like follows:
+
     ```python
-    for i in range(0, 10):
-        # data preparation using python
-        minibatch_numpy = load_minibatch(i)
-        minibatch = owl.from_numpy(minibatch_numpy)
-        # do training on this minibatch
-        train_minibatch(minibatch)
+for i in range(0, 10):
+    # data preparation using python
+    minibatch_numpy = load_minibatch(i)
+    minibatch = owl.from_numpy(minibatch_numpy)
+    # do training using minerva
+    train_minibatch(minibatch)
     ```
 1. Easily implement data parallelism when training on multiple GPUs. (More details in this section).
 
 # Some intrusive maneuvers
-An ideal system should be able to make users feel like they are still writing sequential programs while automatically paralleling operations. However, Minerva is still in its primary shape, so there are still some unnature stuffs to be paid attention to.
+An ideal system should be able to make users feel like they are still writing sequential programs while automatically parallelizing operations. However, Minerva is still in its primary shape, so there are still some unnature stuffs to be paid attention to.
 
-# Performance profiling
+## Performance profiling
 Since the computation is performed lazily and asynchronously by engine threads, so you could not measure the real elapse time easily. An accurate way to measure the performance should be follows:
 ```python
 import time
@@ -76,7 +77,7 @@ for i in range(0, 10):
     # data preparation using python
     minibatch_numpy = load_minibatch(i)
     minibatch = owl.from_numpy(minibatch_numpy)
-    # do training on this minibatch
+    # do training using minerva
     train_minibatch(minibatch)
 ```
 All the 10 minibatches and would be loaded to GPU in the same time which may crash the program. A solution to this is to add a `wait` call once per several iterations:
@@ -85,7 +86,7 @@ for i in range(0, 10):
     # data preparation using python
     minibatch_numpy = load_minibatch(i)
     minibatch = owl.from_numpy(minibatch_numpy)
-    # do training on this minibatch
+    # do training using minerva
     train_minibatch(minibatch)
     # wait every 4 minibatches
     if (i % 4) == 0:

@@ -44,9 +44,24 @@ A complete work-flow is shown in the following figure.
 Since the real computation is performed by the underlying system which uses threads other than main/user thread, the user thread could be used to do I/O in the same time like follows:
 ```python
 for i in range(0, 10):
-    minibatch_numpy = load_minibatch(i) # data preparation using python
+    # data preparation using python
+    minibatch_numpy = load_minibatch(i)
     minibatch = owl.from_numpy(minibatch_numpy)
-    train_minibatch(minibatch) # do training on this minibatch
+    # do training on this minibatch
+    train_minibatch(minibatch)
 ```
-1. 
-_UNDER CONSTRUCTION_
+1. Easily implement data parallelism when training on multiple GPUs. (More details in this section).
+
+# Disadvantages and solutions
+1. *Performance profiling*: Since the computation is performed lazily and asynchronously by engine threads, so you could not measure the real elapse time easily. An accurate way to measure the performance should be follows:
+```python
+import time
+owl.wait_for_all()
+start_time = time.time()
+'''
+The codes you need to measure.
+'''
+owl.wait_for_all()
+elapsed_time = time.time() - start_time
+``` 
+1. *Memory consumption*: 

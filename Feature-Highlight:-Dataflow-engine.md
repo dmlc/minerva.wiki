@@ -28,7 +28,17 @@ By this observation, Minerva tries to extract these data dependencies automatica
 
 The idea is to *peek into the future*. For the above example, if when `s2 = self.w2.trans() * s3` is executed, we could know in advance that there will be two independent operations in the following, then they could be executed in the same time. Such fortune-telling technology is called *lazy evaluation*.
 
-Basically, 
+Basically, when executing code like `s2 = self.w2.trans() * s3`, Minerva *does not* evaluate the concrete value, but instead records the operator in a *dataflow graph*.
+
+[dataflow graph]
+
+Minerva's underlying engine is a dataflow engine that executes such dataflow graph using multiple threads on multiple GPUs. User thread (python thread when using `owl` or main thread when using c++) is in fact generating the dataflow graph for Minerva's dag engine. However, such laziness could not last forever. When the concrete value needs to be extracted from the `NArray` data structure for printing, checkpoiting, debugging and so on, the user thread should wait until the dag engine to finish computing. Minerva provides an `wait` member function of an `NArray` for this. When `some_array.wait()` is called, the user thread will *block* until `some_array` is concretely evaluated. A similar `get`/`to_numpy` (c++/python) function is provided except that it returns the content to the user.
+
+A complete work-flow is shown in the following figure.
+
+[work flow]
+
+# Benefits
 
 
 _UNDER CONSTRUCTION_

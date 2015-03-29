@@ -43,14 +43,14 @@ A complete work-flow is shown in the following figure.
 1. Overlapping I/O and computation:
     Since the real computation is performed by the underlying system which uses threads other than main/user thread, the user thread could be used to do I/O in the same time like follows:
 
-    ```python
+```python
 for i in range(0, 10):
     # data preparation using python
     minibatch_numpy = load_minibatch(i)
     minibatch = owl.from_numpy(minibatch_numpy)
     # do training using minerva
     train_minibatch(minibatch)
-    ```
+```
 1. Easily implement data parallelism when training on multiple GPUs. (More details in this section).
 
 # Some intrusive maneuvers

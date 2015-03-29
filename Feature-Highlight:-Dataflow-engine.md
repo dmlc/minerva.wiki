@@ -55,37 +55,43 @@ A complete work-flow is shown in the following figure.
 # Some intrusive maneuvers
 An ideal system should be able to make users feel like they are still writing sequential programs while automatically paralleling operations. However, Minerva is still in its primary shape, so there are still some unnature stuffs to be paid attention to.
 
-1. *Performance profiling*: Since the computation is performed lazily and asynchronously by engine threads, so you could not measure the real elapse time easily. An accurate way to measure the performance should be follows:
-    ```python
-    import time
-    owl.wait_for_all()
-    start_time = time.time()
-    '''
-    The codes you need to measure.
-    '''
-    owl.wait_for_all()
-    elapsed_time = time.time() - start_time
-    ``` 
-1. *Memory consumption*: Since all the independent tasks would be executed concurrently, sometimes the total amount of memory required would exceed the GPU memory. For example, in the code we shown above:
-    ```python
-    for i in range(0, 10):
-        # data preparation using python
-        minibatch_numpy = load_minibatch(i)
-        minibatch = owl.from_numpy(minibatch_numpy)
-        # do training on this minibatch
-        train_minibatch(minibatch)
-    ```
-    All the 10 minibatches and would be loaded to GPU in the same time which may crash the program. A solution to this is to add a `wait` call once per several iterations:
-    ```python
-    for i in range(0, 10):
-        # data preparation using python
-        minibatch_numpy = load_minibatch(i)
-        minibatch = owl.from_numpy(minibatch_numpy)
-        # do training on this minibatch
-        train_minibatch(minibatch)
-        # wait every 4 minibatches
-        if (i % 4) == 0:
-            owl.wait_for_all()
-    ```
-    A more nature and non-intrusive way to deal with this is to let the system schedule tasks that will not exceed the memory restriction. Minerva's current scheduler is a dumb one and needs more efforts.
-1. *Turn off dataflow execution*: It is also possible to turn off the parallel execution back to sequential execution. Just pass `--no-dag` when running Minerva-triggered applications.
+# Performance profiling
+Since the computation is performed lazily and asynchronously by engine threads, so you could not measure the real elapse time easily. An accurate way to measure the performance should be follows:
+```python
+import time
+owl.wait_for_all()
+start_time = time.time()
+'''
+The codes you need to measure.
+'''
+owl.wait_for_all()
+elapsed_time = time.time() - start_time
+``` 
+`owl.wait_for_all()` is a function that will block till all the computations (not only a specific `NArray`) before have finished.
+
+## Memory consumption
+Since all the independent tasks would be executed concurrently, sometimes the total amount of memory required would exceed the GPU memory. For example, in the code we shown above:
+```python
+for i in range(0, 10):
+    # data preparation using python
+    minibatch_numpy = load_minibatch(i)
+    minibatch = owl.from_numpy(minibatch_numpy)
+    # do training on this minibatch
+    train_minibatch(minibatch)
+```
+All the 10 minibatches and would be loaded to GPU in the same time which may crash the program. A solution to this is to add a `wait` call once per several iterations:
+```python
+for i in range(0, 10):
+    # data preparation using python
+    minibatch_numpy = load_minibatch(i)
+    minibatch = owl.from_numpy(minibatch_numpy)
+    # do training on this minibatch
+    train_minibatch(minibatch)
+    # wait every 4 minibatches
+    if (i % 4) == 0:
+        owl.wait_for_all()
+```
+A more nature and non-intrusive way to deal with this is to let the system schedule tasks that will not exceed the memory restriction. Minerva's current scheduler is a dumb one and needs more efforts.
+
+## Turn off dataflow execution
+It is also possible to turn off the parallel execution back to sequential execution. Just pass `--no-dag` when running Minerva-triggered applications.

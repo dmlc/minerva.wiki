@@ -16,11 +16,19 @@ gb2 = s3.sum(1) / num_samples
 Line `s2 = self.w2.trans() * s3` is to calculate the error of hidden layer by backpropagating from the classifier layer. Line `gw2 = s3 * a2.trans() / num_samples` and `gb2 = s3.sum(1) / num_samples` are calculating the gradient of the weight and bias respectively. 
 
 Not that the **data dependencies** among those `NArray`s are as follows:
+
 * `s2` -> {`w2`, `s3`}
 * `gw2` -> {`s3`, `a2`}
 * `gb2` -> {`s3`}
+
 Therefore, `s2`, `gw2` and `gb2` are **independent** and thus could be executed in paralellel without any worry about data race issues.
 
+# Dataflow representation
+By this observation, Minerva tries to extract these data dependencies automatically. And we try to keep this transparent for users as much as possible so that you could write your program as usual.
+
+The idea is to *peek into the future*. For the above example, if when `s2 = self.w2.trans() * s3` is executed, we could know in advance that there will be two independent operations in the following, then they could be executed in the same time. Such fortune-telling technology is called *lazy evaluation*.
+
+Basically, 
 
 
 _UNDER CONSTRUCTION_

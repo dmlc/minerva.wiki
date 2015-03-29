@@ -4,4 +4,4 @@ Minerva's design goal is to offer users more flexibility and yet preserve the ef
 
 ## Example of Parallelism
 
-**NOT FINISHED YET**
+_UNDER CONSTRUCTION_

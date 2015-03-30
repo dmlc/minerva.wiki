@@ -95,4 +95,4 @@ for i in range(0, 10):
 A more nature and non-intrusive way to deal with this is to let the system schedule tasks that will not exceed the memory restriction. Minerva's current scheduler is a dumb one and needs more efforts.
 
 ## Turn off dataflow execution
-It is also possible to turn off the parallel execution back to sequential execution. Just pass `--no-dag` when running Minerva-triggered applications.
+It is also possible to turn off the parallel execution back to sequential execution. Just pass `--use_dag=false` when running Minerva-triggered applications.

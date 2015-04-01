@@ -10,7 +10,7 @@ Minerva is built and tested on Ubuntu 14.04.1 LTS, although it should also work 
 Minerva depends on several packages. If they are not in the system search path, please set variable `EXTERN_INCLUDE_PATH` and `EXTERN_LIB_PATH` in `configure.in` accordingly.
 
 * CUDA 6.5
-* cuDNN R1 (R2 support is under way)
+* cuDNN v2
 
 In addition, Minerva also depends on the following packages. Since system package managers usually have poor support for them, the script `resolve_deps.sh` can be used to help resolve. Running this script will download and install them in the `deps` directory relative to the root of the repository.
 

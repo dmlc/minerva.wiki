@@ -10,6 +10,8 @@ Minerva is a fast and flexible tool for deep learning. It provides [[NDarray|NDA
 
 **[[Use Minerva|Use-Minerva]]**
 
+**[[Feature Highlight: Dataflow Engine|Feature-Highlight:-Dataflow-Engine]]**
+
 **[[Contribute to Minerva|Contribute-to-Minerva]]**
 
 **[[FAQ|FAQ]]**

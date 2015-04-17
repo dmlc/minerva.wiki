@@ -26,7 +26,7 @@ Once these three functions are implemented, you should be able to compile the co
 
 1. Put your program under `apps/ps`, say `apps/ps/myapp.cpp`
 
-2. Configure Minerva to support PS: `./configure -DHAS_PS=1`
+2. Configure Minerva to support PS: `./configure -DENABLE_PS=ON`
 
 3. `cd release/apps; make -j`
 

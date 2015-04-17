@@ -3,7 +3,7 @@ Parameter servers provides a way to efficiently communicate between learners. Mi
 ## Pre-requisites 
 
 1. Download and compile parameter server.
-The source code can be downloaded from: https://github.com/mli/parameter_server.git, then compile with `make minerva`. If everything goes successfully, you will get a file named `libminervaps.a` under build directory.
+The source code can be downloaded from: https://github.com/hjk41/parameter_server, then compile with `make minerva`. If everything goes successfully, you will get a file named `libminervaps.a` under build directory.
 
 2. Copy `libminervaps.a` to {minerva_dir}/deps/lib/.
 

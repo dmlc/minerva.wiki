@@ -1,4 +1,17 @@
-# Using Minerva
+# Quick start on using Minerva
+
+## Prerequisite
+Build and install Minerva and Owl as in **[[Install Minerva|Install-Minerva]]**
+
+## First lesson
+Enter `./run_owl_shell.sh` in Minerva's root directory. And enter:
+```python
+>>> x = owl.ones([10, 5])
+>>> y = owl.ones([10, 5])
+>>> z = x + y
+>>> z.to_numpy()
+```
+The result will be a 10x5 array filled by value 2. Minerva supports many ndarray operations, please see the API [document]() for more information.
 
 ## Running apps
 

@@ -1,7 +1,7 @@
-# Quick start on using Minerva
+# Use Minerva
 
 ## Prerequisite
-Build and install Minerva and Owl as in **[[Install Minerva|Install-Minerva]]**
+Build and install Minerva and Owl (strongly recommended) as in **[[Install Minerva|Install-Minerva]]**
 
 ## First lesson
 Enter `./run_owl_shell.sh` in Minerva's root directory. And enter:

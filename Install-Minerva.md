@@ -37,16 +37,26 @@ Please consult `configure.in.example` for a sample configuration of the paths.
 1. Run `./configure --prefix=/path/to/install <other_options>`.
 1. Change directory into `release` (or `debug` for more verbose logging) and run `make`.
 
-After these steps, Minerva should be successfully built and linked on your system. But to run the Python interpreter with Owl (Minerva's python binding) enabled, you have to `source owl_environ.sh` at the root of the repository. This will set the environment variables for Python to find Owl. You can then run `run_owl_shell.sh` to start an interactive shell, or run Python scripts directly.
+## Building Owl
+
+Owl is Minerva's python binding. With Owl, you could directly use Minerva's NDArray programming interface in python. In fact, when building Minerva, Owl is also built by default (one could turn this off by passing `--disable-owl` during configure).
+
+To install owl, one could choose either:
+
+1. Run `make install` in `release` directory. This will build and install Minerva (`libminerva.so`) into install path and (`libowl.so`) into python module location (/path/to/minerva/owl/owl).
+    * Make sure `libowl.so` can find `libminerva.so` (for example, by properly setting LD_LIBRARY_PATH to include path to `libminerva.so`). Check this by `ldd /path/to/minerva/owl/owl/libowl.so`.
+1. Choose either `export PYTHONPATH=/path/to/minerva/owl` or `./setup install --user` in Minerva's root directory.
+
+or we provide a simple script for you:
+
+1. Run `source owl_environ.sh`.
+
+Both install method should work and you could test it by `python -c 'import owl'` or `./run_owl_shell.sh`.
 
 ## More on building
-If you want to install Minerva into another location, run `make install` in `release`. And then run `./setup.py install --user`. This will install Owl package into your local folder. You could then test it by `python -c 'import owl'`. *Please make sure that `libminerva.so` and all dependent libraries could be found during runtime such as `LD_LIBRARY_PATH`.*
-
 You could also specify options during configuration:
 
 1. Build debug version: add `--build-debug`
 1. Build mnist examples in c++: add `--build-apps`
 1. Build unit tests: add `--build-tests` (GoogleTest is required).
 1. Build without owl library: add `--disable-owl`
-
-Minerva is not unusual in this approach; `ssh-agent`, `pip`, `opam` and many others also work similarly. This allows a local version of the Minerva system and its dependencies, while still giving the ability to run from anywhere.

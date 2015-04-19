@@ -1,5 +1,10 @@
 # Walkthrough: MNIST using Minerva
 
+Contents:
+* [[About MNIST|Walkthrough:-MNIST#About MNIST]]
+* Classify MNIST using 3 layer perceptron
+* Classify MNIST using convolution neural network
+
 ***
 ## About MNIST
 If you are not familiar with MNIST dataset, please see [here](http://yann.lecun.com/exdb/mnist/). Download the MNIST dataset [mnist_all.mat](https://db.tt/EhXo9ScH).

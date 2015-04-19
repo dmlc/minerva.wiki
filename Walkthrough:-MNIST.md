@@ -52,8 +52,8 @@ Suppose the minibatch size is 256. For each minibatch, we have already converted
 ### Putting them together
 ```python
 import owl
-import owl.conv
-import owl.elewise
+import owl.conv as co
+import owl.elewise as ele
 import mnist_io, sys
 # initial system
 owl.initialize(sys.argv)
@@ -61,23 +61,25 @@ gpu = owl.create_gpu_device(0)
 owl.set_device(gpu)
 # training parameters and weights
 MAX_EPOCH=10
-lr = 0.01
+lr = 0.01 / 256
 w1 = owl.randn([256, 784], 0.0, 0.01)
 w2 = owl.randn([10, 256], 0.0, 0.01)
 b1 = owl.zeros([256, 1])
 b2 = owl.zeros([10, 1])
 (train_set, test_set) = mnist_io.load_mb_from_mat("mnist_all", 256)
 # training
+count = 1
 for epoch in range(MAX_EPOCH):
   for (data_np, label_np) in train_set:
+    count += 1
     data = owl.from_numpy(data_np)
     label = owl.from_numpy(label_np)
     # ff
-    a1 = owl.elewise.relu(w1 * data + b1)  # hidden layer
-    a2 = owl.conv.softmax(w2 * a1 + b2)    # classifier layer
+    a1 = ele.relu(w1 * data + b1)  # hidden layer
+    a2 = co.softmax(w2 * a1 + b2)    # classifier layer
     # bp
     s2 = a2 - label                                 # classifier layer
-    s1 = owl.elewise.relu_back(w2.trans() * s2, a1) # hidden layer
+    s1 = ele.relu_back(w2.trans() * s2, a1) # hidden layer
     gw2 = s2 * a1.trans()                           # gradient of w2
     gw1 = s1 * data.trans()                         # gradient of w1
     gb2 = s2.sum(1)                                 # gradient of b2
@@ -87,6 +89,11 @@ for epoch in range(MAX_EPOCH):
     w2 -= lr * gw2
     b1 -= lr * gb1
     b2 -= lr * gb2
+    # print loss (cross entropy)
+    if count % 20 == 0:
+      pred = a2.argmax(0)
+      truth = label.argmax(0)
+      print "Accuracy: ", float((pred - truth).count_zero()) / 256
 owl.wait_for_all()
 ```
 

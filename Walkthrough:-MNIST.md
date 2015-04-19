@@ -69,7 +69,9 @@ b2 = owl.zeros([10, 1])
 (train_set, test_set) = mnist_io.load_mb_from_mat("mnist_all", 256)
 # training
 for epoch in range(MAX_EPOCH):
-  for (data, label) in train_set:
+  for (data_np, label_np) in train_set:
+    data = owl.from_numpy(data_np)
+    label = owl.from_numpy(label_np)
     # ff
     a1 = owl.elewise.relu(w1 * data + b1)  # hidden layer
     a2 = owl.conv.softmax(w2 * a1 + b2)    # classifier layer
@@ -85,10 +87,15 @@ for epoch in range(MAX_EPOCH):
     w2 -= lr * gw2
     b1 -= lr * gb1
     b2 -= lr * gb2
-owl.finalize()
+owl.wait_for_all()
 ```
 
-* We've provided a function `load_mb_from_mat` to load minibatch in `numpy.ndarray` from `.mat` file in `mnist_io` module https://github.com/dmlc/minerva/blob/master/owl/apps/mnist/mnist_io.py
+Some explanations:
+
+* We've provided a function `load_mb_from_mat` to load minibatch in `numpy.ndarray` from `.mat` file in [`mnist_io` module](https://github.com/dmlc/minerva/blob/master/owl/apps/mnist/mnist_io.py)
+* To convert from `numpy` array to `owl.NArray`. You could use `owl.from_numpy` function.
+    - **ATTENTION:** Since Minerva uses fortran-style array (or column major array) while `numpy` uses C-style array (row major), when coverting `numpy.ndarray` to `owl.NArray`, the dimension will be *reversed*. Please ready the document about this function [here](http://minerva-developers.github.io/minerva-doc/owl.html#owl.from_numpy).
+* Since Minerva uses lazy evaluation, most `owl` APIs are *asynchronous*. In the above example, if without the last `owl.wait_for_all()` call, the main thread will exit while the worker threads of Minerva are still computing in the backend. This will lead to fault and errors. To avoid this, add a *blocking call* at the end of the program. For more information about *blocking call* and *non-blocking call*, please see this [[wiki page|Feature-Highlight:-Dataflow-engine]].
 
 ***
 ## Classify MNIST using Convolution Neural Network

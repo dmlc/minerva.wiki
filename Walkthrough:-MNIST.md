@@ -90,8 +90,10 @@ for epoch in range(MAX_EPOCH):
 owl.wait_for_all()
 ```
 
-Some explanations:
-
+* To run the above code
+    1. Copy and save it to `/path/to/minerva/owl/apps/mnist` as for example `simple_mnist.py`.
+    1. Download [`mnist_all.mat`](https://db.tt/EhXo9ScH) into the save folder.
+    1. `python simple_mnist.py`.
 * We've provided a function `load_mb_from_mat` to load minibatch in `numpy.ndarray` from `.mat` file in [`mnist_io` module](https://github.com/dmlc/minerva/blob/master/owl/apps/mnist/mnist_io.py)
 * To convert from `numpy` array to `owl.NArray`. You could use `owl.from_numpy` function.
     - **ATTENTION:** Since Minerva uses fortran-style array (or column major array) while `numpy` uses C-style array (row major), when coverting `numpy.ndarray` to `owl.NArray`, the dimension will be *reversed*. Please ready the document about this function [here](http://minerva-developers.github.io/minerva-doc/owl.html#owl.from_numpy).

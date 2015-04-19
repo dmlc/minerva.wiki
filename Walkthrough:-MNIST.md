@@ -2,8 +2,8 @@
 
 Contents:
 * [[About MNIST|Walkthrough:-MNIST#about-mnist]]
-* Classify MNIST using 3 layer perceptron
-* Classify MNIST using convolution neural network
+* [[Classify MNIST using 3 layer perceptron|Walkthrough:-MNIST#classify-mnist-using-3-layer-perceptron]]
+* [[Classify MNIST using convolution neural network|Walkthrough:-MNIST#classify-mnist-using-convolution-neural-network]]
 
 ***
 ## About MNIST
@@ -183,3 +183,23 @@ Suppose the minibatch size is 256. For each minibatch, we have already converted
    ```
 
 1. *Update*: The same as in MLP example.
+
+***
+## Run MNIST example
+We have written above examples, so you could directly run them both in C++/Python interfaces.
+
+### C++ Example
+
+1. Configure with `--build-apps` option.
+1. Build minerva.
+1. Change to `/path/to/minerva/release/apps`, you should see three executables: `mnist_mlp`, `mnist_cnn`, `mnist_cnn_2gpu`.
+1. Download the pre-processed data [here](http://pan.baidu.com/s/1ntsQs0x). And extract it to the same folder.
+1. Run `./mnist_mlp` or other executables.
+1. You could also pass `--help` flag when running these applications to get help.
+
+### Python Example
+1. Build and install minerva and owl as in **[[Install Minerva|install-minerva]]**
+1. Change to `/path/to/minerva/owl/apps/mnist`, you should see three scripts: `mnist_mlp.py`, `mnist_cnn.py`
+1. Download the [mnist_all.mat](https://db.tt/EhXo9ScH) to that directory.
+1. Run `python mnist_mlp.py` or other scripts.
+1. Pass `--help` for more information.

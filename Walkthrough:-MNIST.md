@@ -1,15 +1,19 @@
 # Walkthrough: MNIST using Minerva
 
+***
 ## About MNIST
 If you are not familiar with MNIST dataset, please see [here](http://yann.lecun.com/exdb/mnist/). Download the MNIST dataset [mnist_all.mat](https://db.tt/EhXo9ScH).
 
+***
 ## Classify MNIST using 3 layer perceptron
+### Model
 The network used here consists of
 
 * One input layer of size 784
 * One hidden layer of size 256; use RELU non-linearity
 * One classifier layer of size 10; use Softmax loss function
 
+### Algorithm step by step
 Suppose the minibatch size is 256. For each minibatch, we have already converted them into two matrices: `data` and `label`. They are of size 784x256 and 10x256, respectively. Then,
 
 1. **Initialization**: Weight and bias matrices are initialized as follows:
@@ -45,7 +49,7 @@ Suppose the minibatch size is 256. For each minibatch, we have already converted
     b2 -= lr * gb2
     ```
 
-When putting them together, we got:
+### Putting them together
 ```python
 import owl
 import owl.conv
@@ -84,4 +88,7 @@ for epoch in range(MAX_EPOCH):
 owl.finalize()
 ```
 
+* We've provided a function `load_mb_from_mat` to load minibatch in `numpy.ndarray` from `.mat` file in `mnist_io` module https://github.com/dmlc/minerva/blob/master/owl/apps/mnist/mnist_io.py
+
+***
 ## Classify MNIST using Convolution Neural Network

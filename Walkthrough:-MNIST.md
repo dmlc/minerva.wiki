@@ -60,7 +60,6 @@ owl.initialize(sys.argv)
 gpu = owl.create_gpu_device(0)
 owl.set_device(gpu)
 # training parameters and weights
-MAX_EPOCH=10
 lr = 0.01 / 256
 w1 = owl.randn([256, 784], 0.0, 0.01)
 w2 = owl.randn([10, 256], 0.0, 0.01)
@@ -69,7 +68,7 @@ b2 = owl.zeros([10, 1])
 (train_set, test_set) = mnist_io.load_mb_from_mat("mnist_all", 256)
 # training
 count = 1
-for epoch in range(MAX_EPOCH):
+for epoch in range(10):
   for (data_np, label_np) in train_set:
     count += 1
     data = owl.from_numpy(data_np)
@@ -89,7 +88,7 @@ for epoch in range(MAX_EPOCH):
     w2 -= lr * gw2
     b1 -= lr * gb1
     b2 -= lr * gb2
-    # print loss (cross entropy)
+    # print accuracy
     if count % 20 == 0:
       pred = a2.argmax(0)
       truth = label.argmax(0)
@@ -108,3 +107,74 @@ owl.wait_for_all()
 
 ***
 ## Classify MNIST using Convolution Neural Network
+### Model
+* One input layer of size 28x28
+* One convolution layer:
+    * kernel: 5x5
+    * stride: 1x1
+    * num_filters: 16
+* One pooling layer:
+    * window: 2x2
+    * stride: 2x2
+* One convolution layer:
+    * kernel: 5x5
+    * stride: 1x1
+    * num_filters: 32
+    * padding: 2x2
+* One pooling layer:
+    * window: 3x3
+    * stride: 3x3
+* One classifier layer (softmax loss) of size 10
+
+### Convolution ndarray format
+
+* Weight format for convolution: `[kernel_width, kernel_height, in_channel, out_channel]`
+* Bias format for convolution: `[num_channels]`
+   - **ATTENTION**: different from fully connected layer, see example below.
+* Data format for convolution: `[image_width, image_height, num_channels, batch_size]`
+
+### Algorithm step by step
+Suppose the minibatch size is 256. For each minibatch, we have already converted them into two ndarrays: `data` and `label`. They are of size 28x28x1x256 and 10x256, respectively. Then,
+
+1. *Initialization*:
+
+    ```python
+    w1 = owl.randn([5, 5, 1, 16], 0, 0.01)
+    w2 = owl.randn([5, 5, 16, 32], 0, 0.01)
+    w3 = owl.randn([10, 512], 0, 0.01)
+    b1 = owl.randn([16])
+    b2 = owl.randn([32])     # bias for convolution
+    b3 = owl.randn([10, 1])  # bias for fully connection
+    conv1 = owl.conv.Convolver(pad_h=0, pad_w=0, stride_v=1, stride_h=1)
+    conv2 = owl.conv.Convolver(pad_h=2, pad_w=2, stride_v=1, stride_h=1)
+    pool1 = owl.conv.Pooler(h=2, w=2, stride_v=2, stride_h=2)
+    pool2 = owl.conv.Pooler(h=3, w=3, stride_v=3, stride_h=3)
+    ```
+    - `owl.conv.Convoler` and `owl.conv.Pooler` are two classes provided in [`owl.conv` module](http://minerva-developers.github.io/minerva-doc/owl.html#owl.conv.Convolver)
+
+1. *Feed-forward Propagation*:
+    ``` python
+    a1 = owl.elewise.relu(conv1.ff(data, w1, b1))
+    a2 = pool1.ff(a1)
+    a3 = owl.elewise.relu(conv2.ff(a2, w2, b2))
+    a4 = pool2.ff(a3)
+    a5 = owl.conv.softmax(w3 * a4.reshape([512, 256]) + b3)
+    ```
+
+1. *Backward Propagation*:
+   ``` python
+    s5 = a5 - label
+    s4 = (w3.trans() * s5).reshape(a4.shape)
+    s3 = owl.elewise.relu_back(pool2.bp(s4, a4, a3), a3)
+    s2 = conv2.bp(s3, a2, w2)
+    s1 = owl.elewise.relu_back(pool1.bp(s2, a2, a1), a1)
+    # gradient
+    gw3 = s5 * a4.reshape([512, 256]).trans()
+    gb3 = s5.sum(1)
+    gw2 = conv2.weight_grad(s3, a2, w2)
+    gb2 = conv2.bias_grad(s3)
+    gw1 = conv1.weight_grad(s1, data, w1)
+    gb1 = conv1.bias_grad(s1)
+   ```
+
+1. *Update*: The same as in MLP example.

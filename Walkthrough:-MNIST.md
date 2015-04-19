@@ -1,7 +1,7 @@
 # Walkthrough: MNIST using Minerva
 
 ## About MNIST
-If you are not familiar with MNIST dataset, please see [here](http://yann.lecun.com/exdb/mnist/).
+If you are not familiar with MNIST dataset, please see [here](http://yann.lecun.com/exdb/mnist/). Download the MNIST dataset https://db.tt/EhXo9ScH .
 
 ## Classify MNIST using 3 layer perceptron
 The network used here consists of
@@ -62,7 +62,7 @@ w1 = owl.randn([256, 784], 0.0, 0.01)
 w2 = owl.randn([10, 256], 0.0, 0.01)
 b1 = owl.zeros([256, 1])
 b2 = owl.zeros([10, 1])
-(train_set, test_set) = mnist_io.load_mb_from_mat("mnist.dat", 256)
+(train_set, test_set) = mnist_io.load_mb_from_mat("mnist_all", 256)
 # training
 for epoch in range(MAX_EPOCH):
   for (data, label) in train_set:
@@ -72,7 +72,7 @@ for epoch in range(MAX_EPOCH):
     # bp
     s2 = a2 - label                                 # classifier layer
     s1 = owl.elewise.relu_back(w2.trans() * s2, a1) # hidden layer
-    gw2 = s2 * a2.trans()                           # gradient of w2
+    gw2 = s2 * a1.trans()                           # gradient of w2
     gw1 = s1 * data.trans()                         # gradient of w1
     gb2 = s2.sum(1)                                 # gradient of b2
     gb1 = s1.sum(1)                                 # gradient of b1
@@ -81,6 +81,7 @@ for epoch in range(MAX_EPOCH):
     w2 -= lr * gw2
     b1 -= lr * gb1
     b2 -= lr * gb2
+owl.finalize()
 ```
 
 ## Classify MNIST using Convolution Neural Network

@@ -1,7 +1,7 @@
 # Walkthrough: MNIST using Minerva
 
 Contents:
-* [[About MNIST|Walkthrough:-MNIST#About MNIST]]
+* [[About MNIST|Walkthrough:-MNIST#about-mnist]]
 * Classify MNIST using 3 layer perceptron
 * Classify MNIST using convolution neural network
 

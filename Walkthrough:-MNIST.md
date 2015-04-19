@@ -1,7 +1,7 @@
 # Walkthrough: MNIST using Minerva
 
 ## About MNIST
-If you are not familiar with MNIST dataset, please see [here](http://yann.lecun.com/exdb/mnist/). Download the MNIST dataset https://db.tt/EhXo9ScH .
+If you are not familiar with MNIST dataset, please see [here](http://yann.lecun.com/exdb/mnist/). Download the MNIST dataset [mnist_all.mat](https://db.tt/EhXo9ScH).
 
 ## Classify MNIST using 3 layer perceptron
 The network used here consists of

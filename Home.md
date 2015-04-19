@@ -49,6 +49,7 @@ To understand more about Minerva, we recommend:
 * [[Step by Step Walkthrough: AlexNet|Walkthrough:-AlexNet]]
 * [[Feature Highlight: Data-flow and lazy evaluation|Feature-Highlight:-Dataflow-engine]]
 * [[Feature Highlight: Multi-GPU training|Feature-Highlight:-Multi-GPU-Training]]
+* [Owl API Cheatsheet](http://minerva-developers.github.io/minerva-doc/cheatsheet.html)
 * [[Integrate with PS|Integrate-with-PS]]
 
 Also we welcome any **[[contribution to Minerva|Contribute-to-Minerva]]** and **[[FAQ|FAQ]]**.

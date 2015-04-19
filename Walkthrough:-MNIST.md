@@ -4,6 +4,7 @@ Contents:
 * [[About MNIST|Walkthrough:-MNIST#about-mnist]]
 * [[Classify MNIST using 3 layer perceptron|Walkthrough:-MNIST#classify-mnist-using-3-layer-perceptron]]
 * [[Classify MNIST using convolution neural network|Walkthrough:-MNIST#classify-mnist-using-convolution-neural-network]]
+* [[Run MNIST examples|Walkthrough:-MNIST#run-mnist-example]]
 
 ***
 ## About MNIST

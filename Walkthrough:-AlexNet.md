@@ -17,6 +17,8 @@ owl.net is a DNN training framework build on Minerva's python interface owl. The
 
 We borrow [Caffe's](https://github.com/BVLC/caffe) well-defined network and solver configure file format but the execution is conducted in Minerva engine. It's a showcase of Minerva's flexibile interface (building Caffe's main functionality in several hundreds of lines) and computation efficiency (Multi-GPU training). 
 
+See also: https://github.com/dmlc/minerva/tree/master/owl/owl/net
+
 ***
 ## About ImageNet
 If you are not familiar with ImageNet Large Scale Visual Recognition Challenge, please see [here](http://image-net.org/challenges/LSVRC/2012/index). The classification task contains 1.28 million images belong to 1000 classes. 

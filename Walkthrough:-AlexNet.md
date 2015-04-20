@@ -24,6 +24,7 @@ After converting the images, we need to compute the mean value of each pixel amo
 ***
 ## About AlexNet
 In ILSVRC2012, [AlexNet](http://www.cs.toronto.edu/~fritz/absps/imagenet.pdf) was proposed. It's the winning model of ILSVRC2012 classification task and it achieved a large accuracy margin compared with the non-DNN methods. It contains 5 convolutional layers and 3 fully-connected layers. During training, some randomness is introduced in the data augmentation process and dropout layer. Those details are shown below and should be defined in the [configure file](https://github.com/BVLC/caffe/blob/master/models/bvlc_alexnet/train_val.prototxt) provided by Caffe. Note that currently we don't support convolutions with more than one group, for one GPU released recently has enough RAM to hold the whole model.
+
 |Layer | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 |
 |:-----:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|
 |Type | conv+max+norm | conv+max+norm | conv | conv | conv+max | full | full | full |

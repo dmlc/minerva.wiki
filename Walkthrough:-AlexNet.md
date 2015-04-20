@@ -5,8 +5,8 @@ Contents:
 * [[About ImageNet|Walkthrough:-AlexNet#about-imagenet]]
 * [[About AlexNet|Walkthrough:-AlexNet#about-alexnet]]
 * [[Training AlexNet using Minerva|Walkthrough:-AlexNet#train-alexnet-using-minerva]]
-* [[Multi-view classification using AlexNet|Walkthrough:-AlexNet#multiview-test]]
-* [[Using AlexNet to extract feature|Walkthrough:-AlexNet#feature-extractor]]
+* [[Multi-view classification using AlexNet|Walkthrough:-AlexNet#multi-view-classification-using-alexnet]]
+* [[Using AlexNet to extract feature|Walkthrough:-AlexNet#using-alexnet-to-extract-feature]]
 
 ***
 ## About Minerva owl.net
@@ -86,9 +86,9 @@ User could use following command to start training given Caffe's solver under th
 ```bash
 ./net_trainer.py <solver_file> [--snapshot SNAPSHOT] [-n NUM_GPU]
 ```
-solver_file is the file name in Caffe's solver format.
-SNAPSHOT is the index of the snapshot to start with (default: 0).
-NUM_GPU is the number of gpu to use.
+*solver_file is the file name in Caffe's solver format.
+*SNAPSHOT is the index of the snapshot to start with (default: 0).
+*NUM_GPU is the number of gpu to use.
 
 If we set NUM_GPU greater than 1, our code will slice a training batch into NUM_GPU pieces and FF/BP in parallel. The update is executed synchronously, so the training result using one gpu or NUM_GPU gpus will be the same.
 
@@ -129,7 +129,16 @@ Use following command to perform multi-view testing on the given trained network
 ```bash
 ./multiview_test.py <solver_file> <snapshot> [-g GPU_IDX]
 ```
+* `GPU_IDX` is the id of the gpu on which you want the multi-view testing to be performed (default: 0).
 
-
+***
+## Using AlexNet to extract feature
+When AlexNet finish training, it could be used as a feature extractor for other computer vision applications. Feature will be stored in a txt file as a matrix. The size of the feature matrix is [num_img, feature_dimension]
+Use following command to extract the feature of a certain layer from the given trained network
+```bash
+./feature_extractor.py <solver_file> <snapshot> <layer_name> <feature_path> [-g GPU_IDX]
+```
+* `layer_name` is the name of the layer to extract feature
+* The feature will be written to the `feature_path` in readable float format (*not* binary).
 
 

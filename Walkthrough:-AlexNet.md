@@ -67,7 +67,7 @@ for iteridx in range(s.snapshot * s.owl_net.solver.snapshot, s.owl_net.solver.ma
 
 
 ### Define Solver File
-The information need to be defined through solver are:
+The training procedure is controlled by solver file. The information need to be defined through solver are:
 * network configuration file
 * snapshot saving directory
 * max iteration
@@ -99,6 +99,34 @@ An example of call:
 
 ***
 ## Multi-view classification using AlexNet
+In multi-view classification, each image will be cropped out 5 patches located on left-upper, left-down, right-upper, right-down, center,  and also generate the horizontal flipped version of them. Our data provider will handle this augmentation for you when you indicate the phase "MULTI_VIEW" in network configure file. 
+```bash
+include {
+    phase: MULTI_VIEW
+}
+```
+Each data batch will be turned to ten batches with different view. The final prediction will be made after we sum up the softmax value of different views. The main body of the code is below:
+```python
+for testiteridx in range(s.owl_net.solver.test_iter[0]):
+    for i in range(10): 
+        s.owl_net.forward('MULTI_VIEW')
+        if i == 0:
+            softmax_val = loss_unit.ff_y
+            batch_size = softmax_val.shape[1]
+            softmax_label = loss_unit.y
+        else:
+            softmax_val = softmax_val + loss_unit.ff_y
+
+    test_num += batch_size
+    predict = softmax_val.argmax(0)
+    truth = softmax_label.argmax(0)
+    correct = (predict - truth).count_zero()
+    acc_num += correct
+```
+Use following command to perform multi-view testing on the given trained network
+```bash
+./multiview_test.py <solver_file> <snapshot> [-g GPU_IDX]
+```
 
 
 

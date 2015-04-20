@@ -4,7 +4,7 @@ Contents:
 * [[About Minerva owl.net|Walkthrough:-AlexNet#about-minerva-owl.net]]
 * [[About ImageNet|Walkthrough:-AlexNet#about-imagenet]]
 * [[About AlexNet|Walkthrough:-AlexNet#about-alexnet]]
-* [[Training AlexNet using Minerva|Walkthrough:-AlexNet#train-alexnet-using-minerva]]
+* [[Training AlexNet using Minerva|Walkthrough:-AlexNet#training-alexnet-using-minerva]]
 * [[Multi-view classification using AlexNet|Walkthrough:-AlexNet#multi-view-classification-using-alexnet]]
 * [[Using AlexNet to extract feature|Walkthrough:-AlexNet#using-alexnet-to-extract-feature]]
 

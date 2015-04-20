@@ -57,7 +57,6 @@ The SNAPSHOT parameter will guide the system find the saved model under "snapsho
 
 |Layer | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 |
 |:-----:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|
-
 |Type | conv+max+norm | conv+max+norm | conv | conv | conv+max | full | full | full |
 |Channels | 96 | 256 | 384 | 384 | 256 | 4096 | 4096 | 1000 |
 |Filter Size | 11*11 | 5*5 | 3*3 | 3*3 | 3*3 | - | - | - |

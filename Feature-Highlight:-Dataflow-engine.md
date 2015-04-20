@@ -32,8 +32,22 @@ Basically, when executing code like `s2 = self.w2.trans() * s3`, Minerva *does n
 
 ![](https://github.com/minerva-developers/minerva/blob/master/doc/images/dag_example.png)
 
-Minerva's underlying engine is a dataflow engine that executes such dataflow graph using multiple threads on multiple GPUs. User thread (python thread when using `owl` or main thread when using c++) is in fact generating the dataflow graph for Minerva's dag engine. However, such laziness could not last forever. When the concrete value needs to be extracted from the `NArray` data structure for printing, checkpoiting, debugging and so on, the user thread should wait until the dag engine to finish computing. Minerva provides an `wait` member function of an `NArray` for this. When `some_array.wait()` is called, the user thread will *block* until `some_array` is concretely evaluated. A similar `get`/`to_numpy` (c++/python) function is provided except that it returns the content to the user.
+Minerva's underlying engine is a dataflow engine that executes such dataflow graph *asynchronously* using multiple threads on multiple GPUs. User thread (python thread when using `owl` or main thread when using c++) is in fact generating the dataflow graph for Minerva's dag engine. However, such laziness could not last forever. To stop the laziness (or to **block-wait** for execution to be finished), one could use following approaches:
+* *Extract concrete value*: When the concrete value needs to be extracted from the `NArray` data structure for printing, checkpoiting, debugging and so on, the user thread would wait for the dag engine to finish computing.
+    - In C++: `std::shared_ptr<float> minerva::NArray::Get()`
+    - In Python: `owl.NArray.to_numpy()`
+    - Some operations (e.g. `count_zero`) will return the concrete value to users, so they are also blocking calls. Please refer to the API [cheatsheet](http://minerva-developers.github.io/minerva-doc/cheatsheet.html) where blocking calls are marked in bold texts.
+* *Explicitly wait for some ndarrays*: Minerva provides an `wait` member function of an `NArray` for this. When `some_array.wait()` is called, the user thread will block until `some_array` is concretely evaluated.
+    - In C++: `void minerva::NArray::Wait()`
+    - In Python: `owl.NArray.wait()`
+* *Call system-wise wait function*: If the function is called, the user thread will not proceed until **all** underlying computations finish.
+    - In C++: `void minerva::MinervaSystem::WaitForAll()`
+    - In Python: `owl.wait_for_all()`
+* *Call system finalize*: Usually used before main thread exit.
+    - In C++: `void minerva::MinervaSystem::Finalize()`
+    - In Python: `owl.finalize()`
 
+# Work-flow illustration
 A complete work-flow is shown in the following figure.
 
 [work flow]

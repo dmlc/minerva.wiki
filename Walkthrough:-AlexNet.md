@@ -65,6 +65,11 @@ If we set NUM_GPU greater than 1, our code will slice a training batch into NUM_
 
 The SNAPSHOT parameter will guide the system find the saved model under "snapshot saving directory" with that index. If the model can be found and the weight dimension is matched with the network configure file, OwlNet will load the model and continue training. Otherwise, it will initialize the weight according to the weight_filler parameter in configure file.
 
+An example of call:
+```bash
+./net_trainer.py /path/to/solver_file --snapshot=0 -n=4
+```
+
 
 
 

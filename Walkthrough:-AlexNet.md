@@ -23,7 +23,17 @@ After converting the images, we need to compute the mean value of each pixel amo
 
 ***
 ## About AlexNet
-In ILSVRC2012, [AlexNet](http://www.cs.toronto.edu/~fritz/absps/imagenet.pdf) was proposed. It's the winning model of ILSVRC2012 classification task and it achieved a large accuracy margin compared with the non-DNN methods. It contains 5 convolutional layers and 3 fully-connected layers. During training, some randomness is introduced in the data augmentation process and dropout layer. Those details are defined in the [configure file](https://github.com/BVLC/caffe/blob/master/models/bvlc_alexnet/train_val.prototxt) provided by Caffe. Note that currently we don't support convolutions with more than one group, for one GPU released recently has enough RAM to hold the whole model.
+In ILSVRC2012, [AlexNet](http://www.cs.toronto.edu/~fritz/absps/imagenet.pdf) was proposed. It's the winning model of ILSVRC2012 classification task and it achieved a large accuracy margin compared with the non-DNN methods. It contains 5 convolutional layers and 3 fully-connected layers. During training, some randomness is introduced in the data augmentation process and dropout layer. Those details are shown below and should be defined in the [configure file](https://github.com/BVLC/caffe/blob/master/models/bvlc_alexnet/train_val.prototxt) provided by Caffe. Note that currently we don't support convolutions with more than one group, for one GPU released recently has enough RAM to hold the whole model.
+|Layer | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 |
+|:-----:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|
+|Type | conv+max+norm | conv+max+norm | conv | conv | conv+max | full | full | full |
+|Channels | 96 | 256 | 384 | 384 | 256 | 4096 | 4096 | 1000 |
+|Filter Size | 11*11 | 5*5 | 3*3 | 3*3 | 3*3 | - | - | - |
+|Convolution Stride | 4*4 | 1*1 | 1*1 | 1*1 | 1*1 | - | - | - |
+|Pooling Size | 3*3 | 3*3 | - | - | 3*3 | - | - | - |
+|Pooling Stride | 2*2 | 2*2 | - | - | 2*2 | - | - | - |
+|Padding Size | 2*2 | 1*1 | 1*1 | 1*1 | 1*1 | - | - | - |
+
 
 ***
 ## Training AlexNet using Minerva
@@ -55,21 +65,7 @@ If we set NUM_GPU greater than 1, our code will slice a training batch into NUM_
 The SNAPSHOT parameter will guide the system find the saved model under "snapshot saving directory" with that index. If the model can be found and the weight dimension is matched with the network configure file, OwlNet will load the model and continue training. Otherwise, it will initialize the weight according to the weight_filler parameter in configure file.
 
 
-|Layer | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 |
-|:-----:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|
-|Type | conv+max+norm | conv+max+norm | conv | conv | conv+max | full | full | full |
-|Channels | 96 | 256 | 384 | 384 | 256 | 4096 | 4096 | 1000 |
-|Filter Size | 11*11 | 5*5 | 3*3 | 3*3 | 3*3 | - | - | - |
-|Convolution Stride | 4*4 | 1*1 | 1*1 | 1*1 | 1*1 | - | - | - |
-|Pooling Size | 3*3 | 3*3 | - | - | 3*3 | - | - | - |
-|Pooling Stride | 2*2 | 2*2 | - | - | 2*2 | - | - | - |
-|Padding Size | 2*2 | 1*1 | 1*1 | 1*1 | 1*1 | - | - | - |
- 
-| Training speed <br> (images/second) | AlexNet | VGGNet | GoogLeNet |
-|:------------------------------:|:-------:|:------:|:---------:|
-| 1 card | 189.63 | 14.37 | 82.47 |
-| 2 cards| 371.01 | 29.58 | 160.53 |
-| 4 cards| 632.09 | 50.26 | 309.27 |
+
 
 
 

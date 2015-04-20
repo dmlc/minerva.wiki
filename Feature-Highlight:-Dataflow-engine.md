@@ -50,7 +50,7 @@ Minerva's underlying engine is a dataflow engine that executes such dataflow gra
 # Work-flow illustration
 A complete work-flow is shown in the following figure.
 
-[work flow]
+[work flow] (TBD)
 
 # Benefits
 1. Independent operators could be executed in parallel.
@@ -65,7 +65,7 @@ A complete work-flow is shown in the following figure.
         # do training using minerva
         train_minibatch(minibatch)
     ```
-1. Easily implement data parallelism when training on multiple GPUs. (More details in this section).
+1. Easily implement data parallelism when training on multiple GPUs. (More details in [[this section|Feature-Highlight:-Multi-GPU-Training]]).
 
 # Some intrusive maneuvers
 An ideal system should be able to make users feel like they are still writing sequential programs while automatically parallelizing operations. However, Minerva is still in its primary shape, so there are still some unnature stuffs to be paid attention to.

@@ -38,7 +38,32 @@ In ILSVRC2012, [AlexNet](http://www.cs.toronto.edu/~fritz/absps/imagenet.pdf) wa
 
 ***
 ## Training AlexNet using Minerva
-We implemented the DNN training logic in [trainer.py](https://github.com/dmlc/minerva/blob/master/owl/owl/net/trainer.py), user need to define the training parameters in solver file.
+We implemented the DNN training logic in [trainer.py](https://github.com/dmlc/minerva/blob/master/owl/owl/net/trainer.py). The main body of training code and updating code is below:
+```python
+        for iteridx in range(s.snapshot * s.owl_net.solver.snapshot, s.owl_net.solver.max_iter):
+            # train on multi-gpu
+            for gpuid in range(s.num_gpu):
+                owl.set_device(s.gpu[gpuid])
+                s.owl_net.forward('TRAIN')
+                s.owl_net.backward('TRAIN')
+                for wid in wunits:
+                    wgrad[gpuid].append(s.owl_net.units[wid].weightgrad)
+                    bgrad[gpuid].append(s.owl_net.units[wid].biasgrad)
+
+            # weight update
+            for i in range(len(wunits)):
+                wid = wunits[i]
+                upd_gpu = i * s.num_gpu / len(wunits)
+                owl.set_device(s.gpu[upd_gpu])
+                for gid in range(s.num_gpu):
+                    if gid == upd_gpu:
+                        continue
+                    wgrad[upd_gpu][i] += wgrad[gid][i]
+                    bgrad[upd_gpu][i] += bgrad[gid][i]
+                s.owl_net.units[wid].weightgrad = wgrad[upd_gpu][i]
+                s.owl_net.units[wid].biasgrad = bgrad[upd_gpu][i]
+                s.owl_net.update(wid)
+'''
 
 ### Define Solver File
 The information need to be defined through solver are:
@@ -51,6 +76,7 @@ The information need to be defined through solver are:
 * learning rate tuning strategy
 * momentum
 * weight decay
+
 AlexNet usually need traverse the training set 70-90 times before converging and the learning rate should be tune smaller several times. The standard solver for AlexNet could be found [here](https://github.com/BVLC/caffe/blob/master/models/bvlc_alexnet/solver.prototxt).
 
 ### Call Training Script
@@ -70,7 +96,8 @@ An example of call:
 ./net_trainer.py /path/to/solver_file --snapshot=0 -n=4
 ```
 
-
+***
+## Multi-view classification using AlexNet
 
 
 

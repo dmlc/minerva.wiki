@@ -30,18 +30,32 @@ In ILSVRC2012, [AlexNet](http://www.cs.toronto.edu/~fritz/absps/imagenet.pdf) wa
 We implemented the DNN training logic in [trainer.py](https://github.com/dmlc/minerva/blob/master/owl/owl/net/trainer.py), user need to define the training parameters in solver file.
 
 ### Define Solver File
-The information need to be oassed through solver are:
+The information need to be defined through solver are:
 * network configuration file
 * snapshot saving directory
 * max iteration
 * testing interval
-* test interation
+* test iteration
 * snapshot saving interval
 * learning rate tuning strategy
-* momentun
+* momentum
 * weight decay
+AlexNet usually need traverse the training set 70-90 times before converging and the learning rate should be tune smaller several times. The standard solver for AlexNet could be found [here](https://github.com/BVLC/caffe/blob/master/models/bvlc_alexnet/solver.prototxt).
+
+### Call Training Script
+User could use following command to start training given Caffe's solver under the [scripts folder](https://github.com/dmlc/minerva/tree/master/scripts)
+
+./net_trainer.py <solver_file> [--snapshot SNAPSHOT] [-n NUM_GPU]
+solver_file is the file name in Caffe's solver format.
+SNAPSHOT is the index of the snapshot to start with (default: 0).
+NUM_GPU is the number of gpu to use.
+
+If we set NUM_GPU greater than 1, our code will slice a training batch into NUM_GPU pieces and FF/BP in parallel. The update is executed synchronously, so the training result using one gpu or NUM_GPU gpus will be the same.
+
+The SNAPSHOT parameter will guide the system find the saved model under "snapshot saving directory" with that index. If the model can be found and the weight dimension is matched with the network configure file, OwlNet will load the model and continue training. Otherwise, it will initialize the weight according to the weight_filler parameter in configure file.
 
 
+ 
 
 
 

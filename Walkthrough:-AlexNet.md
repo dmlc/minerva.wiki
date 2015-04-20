@@ -38,7 +38,7 @@ In ILSVRC2012, [AlexNet](http://www.cs.toronto.edu/~fritz/absps/imagenet.pdf) wa
 
 ***
 ## Training AlexNet using Minerva
-We implemented the DNN training logic in [trainer.py](https://github.com/dmlc/minerva/blob/master/owl/owl/net/trainer.py). The main body of training code and updating code is below:
+We implemented the DNN training logic in [trainer.py](https://github.com/dmlc/minerva/blob/master/owl/owl/net/trainer.py). The main body of training code and updating code is below, which explicitly show how to train and update using multiple-gpu:
 ```python
 for iteridx in range(s.snapshot * s.owl_net.solver.snapshot, s.owl_net.solver.max_iter):
     # train on multi-gpu
@@ -63,8 +63,7 @@ for iteridx in range(s.snapshot * s.owl_net.solver.snapshot, s.owl_net.solver.ma
         s.owl_net.units[wid].weightgrad = wgrad[upd_gpu][i]
         s.owl_net.units[wid].biasgrad = bgrad[upd_gpu][i]
         s.owl_net.update(wid)
-'''
-
+```
 
 
 ### Define Solver File

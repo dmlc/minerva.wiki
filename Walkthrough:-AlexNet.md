@@ -45,29 +45,29 @@ In ILSVRC2012, [AlexNet](http://www.cs.toronto.edu/~fritz/absps/imagenet.pdf) wa
 ## Training AlexNet using Minerva
 We implemented the DNN training logic in [trainer.py](https://github.com/dmlc/minerva/blob/master/owl/owl/net/trainer.py). The main body of training code and updating code is below, which explicitly show how to train and update using multiple-gpu:
 ```python
-for iteridx in range(s.snapshot * s.owl_net.solver.snapshot, s.owl_net.solver.max_iter):
+for iteridx in range(self.snapshot * self.owl_net.solver.snapshot, self.owl_net.solver.max_iter):
     # train on multi-gpu
-    for gpuid in range(s.num_gpu):
-        owl.set_device(s.gpu[gpuid])
-        s.owl_net.forward('TRAIN')
-        s.owl_net.backward('TRAIN')
+    for gpuid in range(self.num_gpu):
+        owl.set_device(self.gpu[gpuid])
+        self.owl_net.forward('TRAIN')
+        self.owl_net.backward('TRAIN')
         for wid in wunits:
-            wgrad[gpuid].append(s.owl_net.units[wid].weightgrad)
-            bgrad[gpuid].append(s.owl_net.units[wid].biasgrad)
+            wgrad[gpuid].append(self.owl_net.units[wid].weightgrad)
+            bgrad[gpuid].append(self.owl_net.units[wid].biasgrad)
 
     # weight update
     for i in range(len(wunits)):
         wid = wunits[i]
-        upd_gpu = i * s.num_gpu / len(wunits)
-        owl.set_device(s.gpu[upd_gpu])
-        for gid in range(s.num_gpu):
+        upd_gpu = i * self.num_gpu / len(wunits)
+        owl.set_device(self.gpu[upd_gpu])
+        for gid in range(self.num_gpu):
             if gid == upd_gpu:
                 continue
             wgrad[upd_gpu][i] += wgrad[gid][i]
             bgrad[upd_gpu][i] += bgrad[gid][i]
-        s.owl_net.units[wid].weightgrad = wgrad[upd_gpu][i]
-        s.owl_net.units[wid].biasgrad = bgrad[upd_gpu][i]
-        s.owl_net.update(wid)
+        self.owl_net.units[wid].weightgrad = wgrad[upd_gpu][i]
+        self.owl_net.units[wid].biasgrad = bgrad[upd_gpu][i]
+        self.owl_net.update(wid)
 ```
 
 ### Define Solver File
@@ -114,9 +114,9 @@ include {
 ```
 Each data batch will be turned to ten batches with different view. The final prediction will be made after we sum up the softmax value of different views. The main body of the code is below:
 ```python
-for testiteridx in range(s.owl_net.solver.test_iter[0]):
+for testiteridx in range(self.owl_net.solver.test_iter[0]):
     for i in range(10): 
-        s.owl_net.forward('MULTI_VIEW')
+        self.owl_net.forward('MULTI_VIEW')
         if i == 0:
             softmax_val = loss_unit.ff_y
             batch_size = softmax_val.shape[1]

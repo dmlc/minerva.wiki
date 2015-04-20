@@ -55,6 +55,14 @@ If we set NUM_GPU greater than 1, our code will slice a training batch into NUM_
 The SNAPSHOT parameter will guide the system find the saved model under "snapshot saving directory" with that index. If the model can be found and the weight dimension is matched with the network configure file, OwlNet will load the model and continue training. Otherwise, it will initialize the weight according to the weight_filler parameter in configure file.
 
 
+|Layer | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 |
+|Type | conv+max+norm | conv+max+norm | conv | conv | conv+max | full | full | full |
+|Channels | 96 | 256 | 384 | 384 | 256 | 4096 | 4096 | 1000 |
+|Filter Size | 11*11 | 5*5 | 3*3 | 3*3 | 3*3 | - | - | - |
+|Convolution Stride | 4*4 | 1*1 | 1*1 | 1*1 | 1*1 | - | - | - |
+|Pooling Size | 3*3 | 3*3 | - | - | 3*3 | - | - | - |
+|Pooling Stride | 2*2 | 2*2 | - | - | 2*2 | - | - | - |
+|Padding Size | 2*2 | 1*1 | 1*1 | 1*1 | 1*1 | - | - | - |
  
 | Training speed <br> (images/second) | AlexNet | VGGNet | GoogLeNet |
 |:------------------------------:|:-------:|:------:|:---------:|

@@ -10,7 +10,10 @@ Contents:
 
 ***
 ## About Minerva owl.net
-owl.net is a DNN training framework build on Minerva's python interface owl. The main purposes of this package are: 1) Providing a simple way for Minerva users to train deep neural network for computer vision problems. 2) Providing a prototype about how to build user applications utilizing the advantages of Minerva.
+owl.net is a DNN training framework build on Minerva's python interface owl. The main purposes of this package are:
+
+1. Provide a simple way for Minerva users to train deep neural network for computer vision problems.
+1. Provide a prototype about how to build user applications utilizing the advantages of Minerva.
 
 We borrow [Caffe's](https://github.com/BVLC/caffe) well-defined network and solver configure file format but the execution is conducted in Minerva engine. It's a showcase of Minerva's flexibile interface (building Caffe's main functionality in several hundreds of lines) and computation efficiency (Multi-GPU training). 
 
@@ -65,7 +68,6 @@ for iteridx in range(s.snapshot * s.owl_net.solver.snapshot, s.owl_net.solver.ma
         s.owl_net.update(wid)
 ```
 
-
 ### Define Solver File
 The training procedure is controlled by solver file. The information need to be defined through solver are:
 * network configuration file
@@ -86,9 +88,10 @@ User could use following command to start training given Caffe's solver under th
 ```bash
 ./net_trainer.py <solver_file> [--snapshot SNAPSHOT] [-n NUM_GPU]
 ```
-*solver_file is the file name in Caffe's solver format.
-*SNAPSHOT is the index of the snapshot to start with (default: 0).
-*NUM_GPU is the number of gpu to use.
+
+* `solver_file` is the file name in Caffe's solver format.
+* `SNAPSHOT` is the index of the snapshot to start with (default: 0).
+* `NUM_GPU` is the number of gpu to use.
 
 If we set NUM_GPU greater than 1, our code will slice a training batch into NUM_GPU pieces and FF/BP in parallel. The update is executed synchronously, so the training result using one gpu or NUM_GPU gpus will be the same.
 
@@ -129,6 +132,7 @@ Use following command to perform multi-view testing on the given trained network
 ```bash
 ./multiview_test.py <solver_file> <snapshot> [-g GPU_IDX]
 ```
+
 * `GPU_IDX` is the id of the gpu on which you want the multi-view testing to be performed (default: 0).
 
 ***
@@ -138,6 +142,7 @@ Use following command to extract the feature of a certain layer from the given t
 ```bash
 ./feature_extractor.py <solver_file> <snapshot> <layer_name> <feature_path> [-g GPU_IDX]
 ```
+
 * `layer_name` is the name of the layer to extract feature
 * The feature will be written to the `feature_path` in readable float format (*not* binary).
 

@@ -56,7 +56,11 @@ The SNAPSHOT parameter will guide the system find the saved model under "snapsho
 
 
  
-
+| Training speed <br> (images/second) | AlexNet | VGGNet | GoogLeNet |
+|:------------------------------:|:-------:|:------:|:---------:|
+| 1 card | 189.63 | 14.37 | 82.47 |
+| 2 cards| 371.01 | 29.58 | 160.53 |
+| 4 cards| 632.09 | 50.26 | 309.27 |
 
 
 

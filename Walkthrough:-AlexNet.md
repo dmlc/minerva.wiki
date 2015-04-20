@@ -17,8 +17,7 @@ owl.net is a DNN training framework build on Minerva's python interface owl. The
 
 We borrow [Caffe's](https://github.com/BVLC/caffe) well-defined network and solver configure file format but the execution is conducted in Minerva engine. It's a showcase of Minerva's flexibile interface (building Caffe's main functionality in several hundreds of lines) and computation efficiency (Multi-GPU training). 
 
-See also: https://github.com/dmlc/minerva/tree/master/owl/owl/net
-See also: http://minerva-developers.github.io/minerva-doc/owl.net.html#module-owl.net.trainer
+See also: https://github.com/dmlc/minerva/tree/master/owl/owl/net and [API document](http://minerva-developers.github.io/minerva-doc/owl.net.html#module-owl.net.trainer)
 
 ***
 ## About ImageNet

@@ -31,15 +31,15 @@ We implemented the DNN training logic in [trainer.py](https://github.com/dmlc/mi
 
 ### Define Solver File
 The information need to be oassed through solver are:
-	* network configuration file
-	* snapshot saving directory
-	* max iteration
-	* testing interval
-	* test interation
-	* snapshot saving interval
-	* learning rate tuning strategy
-	* momentun
-	* weight decay
+* network configuration file
+* snapshot saving directory
+* max iteration
+* testing interval
+* test interation
+* snapshot saving interval
+* learning rate tuning strategy
+* momentun
+* weight decay
 
 
 

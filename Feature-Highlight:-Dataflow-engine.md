@@ -50,7 +50,7 @@ Minerva's underlying engine is a dataflow engine that executes such dataflow gra
 # Work-flow illustration
 A complete work-flow is shown in the following figure.
 
-[work flow] (TBD)
+[work flow] *TBD*
 
 # Benefits
 1. Independent operators could be executed in parallel.

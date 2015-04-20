@@ -18,6 +18,7 @@ owl.net is a DNN training framework build on Minerva's python interface owl. The
 We borrow [Caffe's](https://github.com/BVLC/caffe) well-defined network and solver configure file format but the execution is conducted in Minerva engine. It's a showcase of Minerva's flexibile interface (building Caffe's main functionality in several hundreds of lines) and computation efficiency (Multi-GPU training). 
 
 See also: https://github.com/dmlc/minerva/tree/master/owl/owl/net
+See also: http://minerva-developers.github.io/minerva-doc/owl.net.html#module-owl.net.trainer
 
 ***
 ## About ImageNet
@@ -95,9 +96,9 @@ User could use following command to start training given Caffe's solver under th
 * `SNAPSHOT` is the index of the snapshot to start with (default: 0).
 * `NUM_GPU` is the number of gpu to use.
 
-If we set NUM_GPU greater than 1, our code will slice a training batch into NUM_GPU pieces and FF/BP in parallel. The update is executed synchronously, so the training result using one gpu or NUM_GPU gpus will be the same.
+If we set `NUM_GPU` greater than 1, our code will slice a training batch into `NUM_GPU` pieces and FF/BP in parallel. The update is executed synchronously, so the training result using one gpu or `NUM_GPU` gpus will be the same.
 
-The SNAPSHOT parameter will guide the system find the saved model under "snapshot saving directory" with that index. If the model can be found and the weight dimension is matched with the network configure file, OwlNet will load the model and continue training. Otherwise, it will initialize the weight according to the weight_filler parameter in configure file.
+The `SNAPSHOT` parameter will guide the system find the saved model under "snapshot saving directory" with that index. If the model can be found and the weight dimension is matched with the network configure file, OwlNet will load the model and continue training. Otherwise, it will initialize the weight according to the weight_filler parameter in configure file.
 
 An example of call:
 ```bash
@@ -147,5 +148,3 @@ Use following command to extract the feature of a certain layer from the given t
 
 * `layer_name` is the name of the layer to extract feature
 * The feature will be written to the `feature_path` in readable float format (*not* binary).
-
-

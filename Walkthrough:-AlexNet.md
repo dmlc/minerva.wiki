@@ -81,9 +81,11 @@ The training procedure is controlled by solver file. The information need to be 
 AlexNet usually need traverse the training set 70-90 times before converging and the learning rate should be tune smaller several times. The standard solver for AlexNet could be found [here](https://github.com/BVLC/caffe/blob/master/models/bvlc_alexnet/solver.prototxt).
 
 ### Call Training Script
-User could use following command to start training given Caffe's solver under the [scripts folder](https://github.com/dmlc/minerva/tree/master/scripts)
+User could use following command to start training given Caffe's solver under the [scripts folder](https://github.com/dmlc/minerva/tree/master/scripts).
 
+```bash
 ./net_trainer.py <solver_file> [--snapshot SNAPSHOT] [-n NUM_GPU]
+```
 solver_file is the file name in Caffe's solver format.
 SNAPSHOT is the index of the snapshot to start with (default: 0).
 NUM_GPU is the number of gpu to use.

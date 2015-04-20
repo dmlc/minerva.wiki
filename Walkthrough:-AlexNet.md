@@ -4,7 +4,7 @@ Contents:
 * [[About Minerva owl.net|Walkthrough:-AlexNet#about-minerva-owl.net]]
 * [[About ImageNet|Walkthrough:-AlexNet#about-imagenet]]
 * [[About AlexNet|Walkthrough:-AlexNet#about-alexnet]]
-* [[Training AlexNet using Minerva|Walkthrough:-AlexNet#train-alexnet]]
+* [[Training AlexNet using Minerva|Walkthrough:-AlexNet#train-alexnet-using-minerva]]
 * [[Multi-view classification using AlexNet|Walkthrough:-AlexNet#multiview-test]]
 * [[Using AlexNet to extract feature|Walkthrough:-AlexNet#feature-extractor]]
 
@@ -23,8 +23,23 @@ After converting the images, we need to compute the mean value of each pixel amo
 
 ***
 ## About AlexNet
-In ILSVRC2012, AlexNet(http://www.cs.toronto.edu/~fritz/absps/imagenet.pdf) was proposed. It's the winning model of ILSVRC2012 classification task and it achieved a large accuracy margin compared with the non-DNN methods. It contains 5 convolutional layers and 3 fully-connected layers. During training, some randomness is introduced in the data augmentation process and dropout layer. Those details are defined in the [configure file](https://github.com/BVLC/caffe/blob/master/models/bvlc_alexnet/train_val.prototxt) provided by Caffe. Note that currently we don't support convolutions with more than one group, for one GPU released recently has enough RAM to hold the whole model.
+In ILSVRC2012, [AlexNet](http://www.cs.toronto.edu/~fritz/absps/imagenet.pdf) was proposed. It's the winning model of ILSVRC2012 classification task and it achieved a large accuracy margin compared with the non-DNN methods. It contains 5 convolutional layers and 3 fully-connected layers. During training, some randomness is introduced in the data augmentation process and dropout layer. Those details are defined in the [configure file](https://github.com/BVLC/caffe/blob/master/models/bvlc_alexnet/train_val.prototxt) provided by Caffe. Note that currently we don't support convolutions with more than one group, for one GPU released recently has enough RAM to hold the whole model.
 
+***
+## Training AlexNet using Minerva
+We implemented the DNN training logic in [trainer.py](https://github.com/dmlc/minerva/blob/master/owl/owl/net/trainer.py), user need to define the training parameters in solver file.
+
+### Define Solver File
+The information need to be oassed through solver are:
+	* network configuration file
+	* snapshot saving directory
+	* max iteration
+	* testing interval
+	* test interation
+	* snapshot saving interval
+	* learning rate tuning strategy
+	* momentun
+	* weight decay
 
 
 

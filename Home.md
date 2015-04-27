@@ -32,7 +32,7 @@ owl.initialize(sys.argv)
 gpu = owl.create_gpu_device(0)
 owl.set_device(gpu)
 ...
-<application logics>
+# application logics
 ...
 ```
 

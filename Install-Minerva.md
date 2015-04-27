@@ -4,7 +4,7 @@
 
 ### OS
 
-Minerva is built and tested on Ubuntu 14.04.1 LTS, although it should also work for any *nix system, as long as you have the correct libraries installed.
+Minerva is built and tested on Ubuntu 14.04.1 LTS, although it should also work on any *nix system, as long as you have the correct libraries installed.
 
 ### Libraries
 Minerva depends on several packages. If they are not in the system search path, please set variable `EXTERN_INCLUDE_PATH` and `EXTERN_LIB_PATH` in `configure.in` accordingly.

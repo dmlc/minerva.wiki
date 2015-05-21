@@ -191,7 +191,7 @@ We have written above examples, so you could directly run them both in C++/Pytho
 
 ### C++ Example
 
-1. Configure with `--build-apps` option.
+1. Configure with `BUILD_CXX_APPS=1` in `configure.in`.
 1. Build minerva.
 1. Change to `/path/to/minerva/release/apps`, you should see three executables: `mnist_mlp`, `mnist_cnn`, `mnist_cnn_2gpu`.
 1. Download the pre-processed data [here](http://pan.baidu.com/s/1ntsQs0x). And extract it to the same folder.

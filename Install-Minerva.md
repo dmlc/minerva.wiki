@@ -10,7 +10,7 @@ Minerva is built and tested on Ubuntu 14.04.1 LTS, although it should also work 
 First please copy `configure.in.example` as `configure.in`. The core Minerva library only depends on
 
 * CUDA 6.5
-* cuDNN v2
+* [cuDNN v2](https://developer.nvidia.com/cuDNN)
 
 , which should be specified by `CUDA_ROOT` and `CUDNN_ROOT`. After specifying the two variables, simply call
 ```bash

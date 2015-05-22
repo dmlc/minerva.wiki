@@ -88,7 +88,7 @@ AlexNet usually need traverse the training set 70-90 times before converging and
 User could use following command to start training given Caffe's solver under the [scripts folder](https://github.com/dmlc/minerva/tree/master/scripts).
 
 ```bash
-./net_trainer.py <solver_file> [--snapshot SNAPSHOT] [-n NUM_GPU]
+./net_trainer.py <solver_file> <SNAPSHOT> <NUM_GPU>
 ```
 
 * `solver_file` is the file name in Caffe's solver format.
@@ -101,22 +101,21 @@ The `SNAPSHOT` parameter will guide the system find the saved model under "snaps
 
 An example of call:
 ```bash
-./net_trainer.py /path/to/solver_file --snapshot=0 -n=4
+./net_trainer.py /path/to/solver_file 0 4
 ```
 
 ***
 ## Multi-view classification using AlexNet
-In multi-view classification, each image will be cropped out 5 patches located on left-upper, left-down, right-upper, right-down, center,  and also generate the horizontal flipped version of them. Our data provider will handle this augmentation for you when you indicate the phase "MULTI_VIEW" in network configure file. 
-```bash
-include {
-    phase: MULTI_VIEW
-}
-```
+We support top-1/top-5 single_view/multi_view test in owl.
+
+In multi-view classification, each image will be cropped out 5 patches located on left-upper, left-down, right-upper, right-down, center,  and also generate the horizontal flipped version of them. Our data provider will handle this augmentation for you when you set the multiview flag "MULTIVIEW" to one when calling script. 
+
 Each data batch will be turned to ten batches with different view. The final prediction will be made after we sum up the softmax value of different views. The main body of the code is below:
+
 ```python
 for testiteridx in range(self.owl_net.solver.test_iter[0]):
     for i in range(10): 
-        self.owl_net.forward('MULTI_VIEW')
+        self.owl_net.forward('TEST')
         if i == 0:
             softmax_val = loss_unit.ff_y
             batch_size = softmax_val.shape[1]
@@ -130,20 +129,45 @@ for testiteridx in range(self.owl_net.solver.test_iter[0]):
     correct = (predict - truth).count_zero()
     acc_num += correct
 ```
-Use following command to perform multi-view testing on the given trained network
-```bash
-./multiview_test.py <solver_file> <snapshot> [-g GPU_IDX]
+
+In top-5 error prediction, the accuracy parameter top_k should be set to 5 in the accuracy layer in the network configure file.
+```bash  
+accuracy_param {
+    top_k: 5
+}
 ```
 
-* `GPU_IDX` is the id of the gpu on which you want the multi-view testing to be performed (default: 0).
+Use following command to perform testing on the given trained network
+```bash
+./net_tester.py <softmax_layer_name> <accuracy_layer_name> <SNAPSHOT> <GPU_IDX> <MULTIVIEW>
+```
+* `softmax_layer_name` indicate the layer to produce softmax distribution.
+* `accuracy_layer_name` indicate the layer to produce accuracy. If you want to get top-5 accuracy, make sure to declare the accuracy_param `top-k: 5` in the network configuration file.
+* `SNAPSHOT` is the index of the snapshot to test with (default: 0).
+* `GPU_IDX` is the id of the gpu on which you want the testing to be performed (default: 0).
+* `MULTIVIEW` indicate whether to use multiview testing (default: 0).
+
+An example to run multiview testing:
+Example:
+```bash
+./net_tester.py /path/to/solver.txt loss3/loss3 loss3/top-5 0 1 1
+```
+
 
 ***
 ## Using AlexNet to extract feature
 When AlexNet finish training, it could be used as a feature extractor for other computer vision applications. Feature will be stored in a txt file as a matrix. The size of the feature matrix is [num_img, feature_dimension]
 Use following command to extract the feature of a certain layer from the given trained network
 ```bash
-./feature_extractor.py <solver_file> <snapshot> <layer_name> <feature_path> [-g GPU_IDX]
+./feature_extractor.py <solver_file> <layer_name> <feature_path> <SNAPSHOT> <GPU_IDX>
 ```
 
 * `layer_name` is the name of the layer to extract feature
 * The feature will be written to the `feature_path` in readable float format (*not* binary).
+* `SNAPSHOT` is the index of the snapshot to test with (default: 0).
+* `GPU_IDX` is the id of the gpu on which you want the testing to be performed (default: 0).
+
+Example:
+```bash
+./feature_extractor.py /path/to/solver.txt fc6 /path/to/save/feature.txt 60 1
+```

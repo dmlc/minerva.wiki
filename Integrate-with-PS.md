@@ -1,12 +1,8 @@
-Parameter servers provides a way to efficiently communicate between learners. Minerva can be integrated with [Mu's parameter server](https://github.com/mli/parameter_server) to perform distributed machine learning.
+Parameter servers provides a way to efficiently communicate between learners. Minerva can be integrated with [Mu's parameter server](https://github.com/hjk41/parameter_server) to perform distributed machine learning.
 
 ## Pre-requisites 
-1. Checkout the `ps` branch of Minerva with `git checkout ps`
-
-2. Download and compile parameter server.
-The source code can be downloaded from: https://github.com/hjk41/parameter_server, then compile with `make minerva`. If everything goes successfully, you will get a file named `libminervaps.a` under build directory.
-
-3. Copy `libminervaps.a` to {minerva_dir}/deps/lib/.
+1. Download and compile parameter server.
+The source code can be downloaded from: https://github.com/hjk41/parameter_server, then compile with **`make minerva`**. If everything goes successfully, you will get a file named `libminervaps.a` under build directory.
 
 ## Write PS-enabled applications
 
@@ -26,8 +22,8 @@ Once these three functions are implemented, you should be able to compile the co
 
 1. Put your program under `apps/ps`, say `apps/ps/myapp.cpp`
 
-2. Configure Minerva to support PS: `./configure -DENABLE_PS=ON`
+2. Configure Minerva to support PS: set BUILD_WITH_PS=1 in configure.in, and set PS_ROOT to your parameter server folder
 
-3. `cd release/apps; make -j`
+3. ./build.sh --clean && ./build.sh
 
 If all goes well, you should get `release/apps/myapp`, which can then be used by parameter server

@@ -2,9 +2,11 @@ Parameter servers provides a way to efficiently communicate between learners. Mi
 
 ## Pre-requisites 
 1. Download and compile parameter server.
+```bash
     git clone https://github.com/hjk41/parameter_server
     cd parameter_server
     make minerva
+```
 If everything goes successfully, you will get a file named `libminervaps.a` under build directory.
 
 ## Write PS-enabled applications

@@ -34,7 +34,7 @@ Suppose the minibatch size is 256. For each minibatch, we have already converted
 
     ```python
     a1 = owl.elewise.relu(w1 * data + b1)  # hidden layer
-    a2 = owl.conv.softmax(w2 * data + b2)  # classifier layer
+    a2 = owl.conv.softmax(w2 * a1 + b2)  # classifier layer
     ```
 1. **Backward Propagation**:
 

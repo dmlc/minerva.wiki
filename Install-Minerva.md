@@ -4,9 +4,10 @@
 
 ### OS
 
-Minerva is built and tested on Ubuntu 14.04.1 LTS, although it should also work on any *nix system, as long as you have the correct libraries installed.
+Minerva is built and tested on Ubuntu 14.04.1 LTS and Windows with Visual Studio 2013. It should also work on any *nix system, as long as you have the correct libraries installed.
 
 ### Build
+#### Build on Linux
 First please copy `configure.in.example` as `configure.in`. The core Minerva library only depends on
 
 * CUDA 6.5
@@ -17,6 +18,11 @@ First please copy `configure.in.example` as `configure.in`. The core Minerva lib
 ./build.sh
 ```
 It will produce `libminerva.so` in `release/lib` folder.
+
+#### Build on Windows
+Minerva can also be built with Visual Studio 2013. VS_BUILD/Minerva/Minerva.sln is the solution file for Visual Studio. 
+
+Make sure you modify the project properties so they point to the right include directories and link directories, and you should be able to build it.
 
 ### More on build
 #### Build C++ MNIST example
